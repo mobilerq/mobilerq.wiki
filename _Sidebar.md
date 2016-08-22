@@ -1,1 +1,1 @@
-Hello Sidebar
+[MobileRQ main repository](https://github.com/mobilerq/mobilerq)
