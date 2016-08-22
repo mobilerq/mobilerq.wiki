@@ -11,49 +11,99 @@ The MobileRQ iOS SDK enables iOS application developers to interact with MobileR
 
 We hope this document gets you up and running with the MobileRQ iOS SDK quickly. If you have any questions or comments, feel free to email support@mobilerq.com and we will help you in any way we can.
 
-## Linking to an image
+## XCode Project Setup
 
-[[fantasyland.png]]
+You need to add the MRQSDK to your XCode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
 
-## Example code
+[[new-single-view-project.png]]
+
+[[new-project-options.png]]
+
+### Add MRQSDK Library to Your Project
+
+Using Finder, drag and drop the contents of MRQSDK-<version>.zip into your Xcode project. Make sure “Copy items if needed", "create groups”, and your target are checked.
+
+[[add-files-options.png]]
+
+### Link Libraries
+
+The MRQSDK library uses Objective-C categories. You add the `-ObjC` linker flag to your project, otherwise you will see "unrecognized selector" error when you call MRQSDK methods. Select your project and then select Build Settings. Search for the setting Other Linker Flags or find it in the Linking section. Add `-ObjC` to the Other Linker Flags in Build Settings.
+
+[[linker-flags.png]]
+
+Next link required libraries. Select the Project Target > Build Phases > Link Binary with Libraries and add the following:
+
+* libMRQSDK-<version>.a
+* CoreLocation.framework
+* AdSupport.framework (set status to Optional)
+* UIKit.framework
+* Foundation.framework
+* CoreGraphics.framework
+
+[[link-libraries.png]]
+
+## Sample App Implementation
+
+### Connecting Delegate and Client ID
+
+Your app must implement the `MRQSDKDelegate` protocol. `MRQSDKDelegate` defines the methods your app will use to share data for targeting and be notified when new content is available. Any object in your app may adopt the `MRQSDKDelegate` protocol. In this example we'll use `AppDelegate`. 
+
+To add `MRQSDKDelegate` to `AppDelegate` you need to import `MRQSDK.h` in `AppDelegate.h` and adopt the `MRQSDKDelegate` protocol.
+
+```objc
+#import <UIKit/UIKit.h>
+#import "MRQSDK.h"
+
+@interface AppDelegate : UIResponder <UIApplicationDelegate, MRQSDKDelegate>
+
+@property (strong, nonatomic) UIWindow *window;
+
+@end
+```
+
+Now that AppDelegate adopts the `MRQSDKDelegate` protocol you need to implement the required methods in `AppDelegate.m`. The example below shows a very basic implementation. Additionally, you need to set the MRQSDK client ID and the delegate when the app starts. Do this in `UIApplication application:didFinishLaunchingWithOptions:`. Get your client ID using the [MobileRQ Administration](https://app.mobilerq.com/admin/settings/apps.html) portal.
+
 
 ```objc
 #import "AppDelegate.h"
 
 @implementation AppDelegate
 
-- (NSDictionary*) mrqsdkRequestData:(MRQSDK*)mrq {
+- (NSDictionary *)mrqsdkRequestData:(MRQSDK *)mrq
+{
   NSDictionary *flight = @{
-    kMRQFlightDepartureTime : @"2012-07-13T13:00:00Z",
+    kMRQFlightDepartureTime : @"2016-07-13T13:00:00Z",
     kMRQFlightAirline : @"UA",
     kMRQFlightAirline : @"LAX",
-    kMRQFlightDestination : @"ORD",
+    kMRQFlightDestination : @"PDX",
     @"ReservationNumber" : @"123456" // flight property
   };
   NSArray *flights = @[ flight ];
-  NSDictionary *trip = @{ kMRQTripFlights : flights };
+  NSDictionary *trip = @{kMRQTripFlights : flights};
   NSArray *trips = @[ trip ];
-  return @{ 
+  return @{
     kMRQUserTrips : trips,
-    kMRQTags: @[ @"demo", @"sample app", @"show lots"],
-    kMRQProperties: @{ @"favouriteColour": @"liquorice" }, // context property
+    kMRQTags : @[ @"sprinkles" ],
+    kMRQProperties : @{@"favouriteColour" : @"liquorice"}, // context property
   };
 }
 
-- (void) mrqsdk:(MRQSDK*)mrq updateWithMatches:(NSInteger)matching {
-    NSLog(@"New content matches! %ld", matching);
+- (void)mrqsdk:(MRQSDK *)mrq updateWithMatches:(NSInteger)matching
+{
+  NSLog(@"New content matches! %ld", matching);
 }
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    
-    // configure MRQSDK
-    [MRQSDK shared].clientID = @"ece97064-b901-46e6-9bb5-c40d60a2e0db";
-    [MRQSDK shared].delegate = self;
-    // refresh content
-    [[MRQSDK shared] refresh]; 
-  
-    return YES;
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+  // configure MRQSDK
+  [MRQSDK shared].clientID = @"ece97064-b901-46e6-9bb5-c40d60a2e0db";
+  [MRQSDK shared].delegate = self;
+  // refresh content
+  [[MRQSDK shared] refresh];
+  return YES;
 }
 
 @end
 ```
+
+This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring MRQSDK, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. You could run the app now, but it won't display content, yet. You need to add a view.
