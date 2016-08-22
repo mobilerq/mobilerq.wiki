@@ -58,7 +58,7 @@ public class ExampleApplication extends Application {
 
 # Interfaces to Implement
 
-There are two interfaces you will need to implement. The MrqSdkListener can be implemented to give any Activity a reference to your MrqSdk instance. Its onMrqSdkListenerActivityCreated() method will be called with a reference to MrqSdk whenever the activity is created. At a minimum, you will need to use onMrqSdkListenerActivityCreated() to provide your implementation of MrqDataProvider to MrqSdk. Retain a reference to the MrqSdk instance so that you can call refreshOffers() as appropriate.
+There are two interfaces you will need to implement. The MrqSdkListener can be implemented to give any [Activity](https://developer.android.com/reference/android/app/Activity.html) a reference to your MrqSdk instance. Its onMrqSdkListenerActivityCreated() method will be called with a reference to MrqSdk whenever the activity is created. At a minimum, you will need to use onMrqSdkListenerActivityCreated() to provide your implementation of MrqDataProvider to MrqSdk. Retain a reference to the MrqSdk instance so that you can call refreshOffers() as appropriate.
 
 The MrqDataProvider interface must be implemented so that MrqSdk can collect data about the user’s context. Typically you would implement it in your MainActivity and call MrqSdk.setDataProvider() in onMrqSdkListenerActivityCreated().
 
@@ -103,6 +103,31 @@ The Customer ID can be based on PII, like an email address or a government ID, b
 * Personal telephone number
 
 You can set the Customer ID using the following:
+
 ```java
 mrqSdk.setCustomerId("your-customer-id");
+```
+
+# Reacting When New Content is Available
+
+An [Intent](https://developer.android.com/reference/android/content/Intent.html) with the action MrqSdk.OFFERS_NOTIFICATION is published when offers have been successfully refreshed from the MobileRQ Offer Server. If you would like to update a badge or other offer indication in your application, or inform the user when new offers are available, you may setup a BroadcastReceiver for MrqSdk.OFFERS_NOTIFICATION Intents.
+
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+
+    //...
+
+    registerReceiver(offersReceiver, new IntentFilter(MrqSdk.OFFERS_NOTIFICATION));
+
+}
+
+private BroadcastReceiver offersReceiver = new BroadcastReceiver() {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        final Integer offerCount = intent.getIntExtra(MrqSdk.OFFER_COUNT, 0);
+        // inform the user that offerCount offers are available
+    }
+};
 ```
