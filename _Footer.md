@@ -1,1 +1,1 @@
-Hello, footer
+Copyright © 2016 [MobileRQ](http://www.mobilerq.com/)
