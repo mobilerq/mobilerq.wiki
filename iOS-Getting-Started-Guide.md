@@ -13,7 +13,7 @@ We hope this document gets you up and running with the MobileRQ iOS SDK quickly.
 
 ## Linking to an image
 
-[[fantasyland.png]]
+![[fantasyland.png]]
 
 ## Example code
 
