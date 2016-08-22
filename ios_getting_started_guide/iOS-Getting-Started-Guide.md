@@ -109,7 +109,7 @@ This very basic implementation shares a single tag with the MobileRQ service cal
 
 MobileRQ iOS SDK provides two separate user interface controls for displaying matching content to end-users of your application. Which control you choose depends on the requirements of your application. Many applications will use both. The following table summarizes the differences between the two controls. See the sections that follow for detailed steps getting started with each control.
 
-|                    | `MRQContentTableViewController`   | `MRQSlotViewController`            |
+|                    | MRQContentTableViewController     | MRQSlotViewController              |
 | ------------------ | --------------------------------- | ---------------------------------- |
 | Number of contents | Any number of matching contents   | Exactly 1 or 0 matching content    | 
 | Scaling            | Scaled to fit control width       | Scaled to fill control             |
@@ -117,4 +117,19 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 | Aspect ratio       | Aspect ratio is maintained        | Aspect ratio is maintained         |
 | Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
 
-Note that both views subclass `MrqViewControler`, which provides properties and functionality needed by both.
+### MrqViewControler
+
+`MrqViewControler` is the supertype of both `MRQContentTableViewController` and `MRQSlotViewController`, and it provides properties and functionality needed by both controls.
+
+* Automatic refresh of new content received from MobilerRQ services.
+
+* Optional property `slotName` sets the slot name for content displayed in this control. Only content designated for the this slot name will be displayed in this control. If `slotName` is `null`, only content not assigned a slot will be displayed in this control. For more information on slots, see [MobileRQ Slots User Guide](http://example.com/todo).
+
+* Message `selectContent` filters content before being displayed to the user. By default, this message implements the slot name filtering logic described above. Applications needing fine control over content filtering should overwrite this message.
+
+* Optional property `delegate` which allows injection of custom view and tap event handling behavior. `MRQViewControllerDelegate` is described later in this document.
+
+* Optional property `noContentView` which defines what should be displayed when there is no matching content available.
+
+Please see `MrqViewControler.h` and the accompanying documentation for detailed information about this class.
+
