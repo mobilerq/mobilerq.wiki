@@ -1,6 +1,4 @@
-# iOS Getting Started
-
-## Overview
+# Overview
 
 The MobileRQ iOS SDK enables iOS application developers to interact with MobileRQ. It performs the following services:
 
@@ -11,7 +9,7 @@ The MobileRQ iOS SDK enables iOS application developers to interact with MobileR
 
 We hope this document gets you up and running with the MobileRQ iOS SDK quickly. If you have any questions or comments, feel free to email support@mobilerq.com and we will help you in any way we can.
 
-## XCode Project Setup
+# XCode Project Setup
 
 You need to add the MRQSDK to your XCode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
 
@@ -19,13 +17,13 @@ You need to add the MRQSDK to your XCode project and link a few libraries. In th
 
 [[new-project-options.png]]
 
-### Add MRQSDK Library to Your Project
+## Add MRQSDK Library to Your Project
 
 Using Finder, drag and drop the contents of MRQSDK-<version>.zip into your Xcode project. Make sure “Copy items if needed", "create groups”, and your target are checked.
 
 [[add-files-options.png]]
 
-### Link Libraries
+## Link Libraries
 
 The MRQSDK library uses Objective-C categories. You add the `-ObjC` linker flag to your project, otherwise you will see "unrecognized selector" error when you call MRQSDK methods. Select your project and then select Build Settings. Search for the setting Other Linker Flags or find it in the Linking section. Add `-ObjC` to the Other Linker Flags in Build Settings.
 
@@ -42,9 +40,9 @@ Next link required libraries. Select the Project Target > Build Phases > Link Bi
 
 [[link-libraries.png]]
 
-## Sample App Implementation
+# Sample App Implementation
 
-### Connecting Delegate and Client ID
+## Connecting Delegate and Client ID
 
 Your app must implement the `MRQSDKDelegate` protocol. `MRQSDKDelegate` defines the methods your app will use to share data for targeting and be notified when new content is available. Any object in your app may adopt the `MRQSDKDelegate` protocol. In this example we'll use `AppDelegate`. 
 
@@ -102,8 +100,21 @@ Now that AppDelegate adopts the `MRQSDKDelegate` protocol you need to implement 
   [[MRQSDK shared] refresh];
   return YES;
 }
-
 @end
 ```
 
 This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring MRQSDK, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. You could run the app now, but it won't display content, yet. You need to add a view.
+
+## MobileRQ Content Views
+
+MobileRQ iOS SDK provides two separate user interface controls for displaying matching content to end-users of your application. Which control you choose depends on the requirements of your application. Many applications will use both. The following table summarizes the differences between the two controls. See the sections that follow for detailed steps getting started with each control.
+
+|                    | `MRQContentTableViewController`   | `MRQSlotViewController`            |
+| ------------------ | --------------------------------- | ---------------------------------- |
+| Number of contents | Any number of matching contents   | Exactly 1 or 0 matching content    | 
+| Scaling            | Scaled to fit control width       | Scaled to fill control             |
+| Cropping           | Content is never cropped          | Content is cropped to fill control |
+| Aspect ratio       | Aspect ratio is maintained        | Aspect ratio is maintained         |
+| Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
+
+Note that both views subclass `MrqViewControler`, which provides properties and functionality needed by both.
