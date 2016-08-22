@@ -8,7 +8,7 @@ For MobileRQ SDK downloads, visit the main [repository](https://github.com/mobil
 
 # Table of Contents
 
-* [[iOS Getting Started Guide|ios_getting_started_guide]]
+* [iOS Getting Started Guide](iOSGettingStartedGuide)
 * Android Getting Started Guide
 
 # Contact
