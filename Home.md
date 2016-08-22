@@ -1,4 +1,4 @@
-![MobileRQ](MobileRQ-logo.png)
+[[MobileRQ-logo.png]]
 
 # Welcome to MobileRQ
 
