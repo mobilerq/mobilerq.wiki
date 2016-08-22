@@ -11,4 +11,16 @@ We hope this document gets you up and running with the MobileRQ Android SDK quic
 
 # Android Studio Project Setup
 
-You need to add the MRQSDK to your XCode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
+You need to add the MrqSdk to your project and configure link in a few libraries. After you download MrqSdk, do the following to set up your project:
+
+1. Open Android Studio
+2. Go to File > New Module > Import from .JAR or .AAR Package
+3. Select mrq-sdk-android-x.x.x.jar you downloaded
+4. Add MrqSdk, Android Support v4 library (21 or newer), and Google Play Services (6.5 or newer) as dependencies to your build.gradle file and sync the project. Your dependencies should look something like this:
+```
+dependencies {
+    compile project(':mrq-sdk-android-x.x.x')
+    compile 'com.android.support:support-v4:21.+'
+    compile 'com.google.android.gms:play-services:6.5.+'
+}
+```
