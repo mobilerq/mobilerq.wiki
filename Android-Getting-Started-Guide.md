@@ -85,3 +85,24 @@ public class MainActivity extends Activity implements MrqSdkListener, MrqDataPro
     }
 }
 ```
+
+# Tracking Customer
+
+Track your customers across devices by sharing a customer ID with the MrdSdk. You can use any value for your customer ID, but choosing the correct customer ID is critical to making MobileRQ easy to use. Your customer ID must have the following properties:
+
+* **Uniquely identify the customer** - A customer’s given name would not be a very good ID, but the customer’s email address would acceptable since each customer has a unique address.
+* **It must be stable (rarely change)** - To simplify your data you’ll need an ID that changes rarely. For this reason, basing the ID on the customer’s home or work address would require a data migration each time the address is changed.
+* **It must be available in your mobile app and your backend systems** - Both your app and backend databases must agree on the customer’s ID before MobileRQ can match content to customers. It’s best to use the same ID in all your applications.
+
+The Customer ID can be based on PII, like an email address or a government ID, but it’s your responsibility to securely share this with MobileRQ. Consider using bcrypt to create a hash of the PII. Examples of IDs you could hash and send to MobileRQ as a Customer ID are:
+
+* Personal email address
+* Social login ID
+* Loyalty membership ID
+* Government ID
+* Personal telephone number
+
+You can set the Customer ID using the following:
+```java
+mrqSdk.setCustomerId("your-customer-id");
+```
