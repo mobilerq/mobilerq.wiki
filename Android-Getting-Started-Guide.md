@@ -37,7 +37,7 @@ The MrqSdk requires the following permissions:
 
 # Configure MrqSdk
 
-Typically one instance of MrqSdk would be instantiated in an Android application’s Application class. In addition to being instantiated, MrqSdk must be initialized. The init() method accepts two parameters:
+Typically one instance of MrqSdk would be instantiated in an Android application’s `Application` class. In addition to being instantiated, MrqSdk must be initialized. The `init()` method accepts two parameters:
 
 * `application` - typically `this`
 * `clientId` - your application’s MobileRQ provided client ID (a UUID).
@@ -58,9 +58,9 @@ public class ExampleApplication extends Application {
 
 # Interfaces to Implement
 
-There are two interfaces you will need to implement. The MrqSdkListener can be implemented to give any [Activity](https://developer.android.com/reference/android/app/Activity.html) a reference to your MrqSdk instance. Its onMrqSdkListenerActivityCreated() method will be called with a reference to MrqSdk whenever the activity is created. At a minimum, you will need to use onMrqSdkListenerActivityCreated() to provide your implementation of MrqDataProvider to MrqSdk. Retain a reference to the MrqSdk instance so that you can call refreshOffers() as appropriate.
+There are two interfaces you will need to implement. The `MrqSdkListener` can be implemented to give any [Activity](https://developer.android.com/reference/android/app/Activity.html) a reference to your MrqSdk instance. Its `onMrqSdkListenerActivityCreated()` method will be called with a reference to MrqSdk whenever the activity is created. At a minimum, you will need to use `onMrqSdkListenerActivityCreated()` to provide your implementation of `MrqDataProvider` to MrqSdk. Retain a reference to the MrqSdk instance so that you can call `refreshOffers()` as appropriate.
 
-The MrqDataProvider interface must be implemented so that MrqSdk can collect data about the user’s context. Typically you would implement it in your MainActivity and call MrqSdk.setDataProvider() in onMrqSdkListenerActivityCreated().
+The `MrqDataProvider` interface must be implemented so that MrqSdk can collect data about the user’s context. Typically you would implement it in your MainActivity and call `MrqSdk.setDataProvider()` in `onMrqSdkListenerActivityCreated()`.
 
 ```java
 public class MainActivity extends Activity implements MrqSdkListener, MrqDataProvider {
@@ -110,7 +110,7 @@ mrqSdk.setCustomerId("your-customer-id");
 
 # Reacting When New Content is Available
 
-An [Intent](https://developer.android.com/reference/android/content/Intent.html) with the action MrqSdk.OFFERS_NOTIFICATION is published when offers have been successfully refreshed from the MobileRQ Offer Server. If you would like to update a badge or other offer indication in your application, or inform the user when new offers are available, you may setup a BroadcastReceiver for MrqSdk.OFFERS_NOTIFICATION Intents.
+An [Intent](https://developer.android.com/reference/android/content/Intent.html) with the action `MrqSdk.OFFERS_NOTIFICATION` is published when offers have been successfully refreshed from the MobileRQ Offer Server. If you would like to update a badge or other offer indication in your application, or inform the user when new offers are available, you may setup a BroadcastReceiver for `MrqSdk.OFFERS_NOTIFICATION` Intents.
 
 ```java
 @Override
@@ -134,7 +134,7 @@ private BroadcastReceiver offersReceiver = new BroadcastReceiver() {
 
 # Displaying Content
 
-MrqOfferViewFragment (included with the Android MrqSdk) should be used to display offers within your app. It extends [WebViewFragment](https://developer.android.com/reference/android/webkit/WebViewFragment.html). It registers for MrqSdk.OFFERS_NOTIFICATION messages, loading new offers and counting views as appropriate.
+`MrqOfferViewFragment` (included with the Android MrqSdk) should be used to display offers within your app. It extends [WebViewFragment](https://developer.android.com/reference/android/webkit/WebViewFragment.html). It registers for `MrqSdk.OFFERS_NOTIFICATION` messages, loading new offers and counting views as appropriate.
 
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -151,7 +151,7 @@ MrqOfferViewFragment (included with the Android MrqSdk) should be used to displa
 
 # Location Monitoring
 
-The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using startMonitoringLocation() and stopMonitoringLocation(). Start by adding permissions for location services to your manifest and MrqLocationService to application portion of the manifest. The MrqLocationService uses the Google Fused location provider.
+The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using `startMonitoringLocation()` and `stopMonitoringLocation()`. Start by adding permissions for location services to your manifest and `MrqLocationService` to application portion of the manifest. The `MrqLocationService` uses the Google Fused location provider.
 
 ```xml
 <!-- Use ACCESS_FINE_LOCATION if GPS is necessary -->
@@ -164,7 +164,7 @@ The MrqSdk provides two methods of tracking location. You can let the MrqSdk man
 </application>
 ```
 
-Start monitoring location by calling startMonitoringLocation(). This uses a 5 minute interval, 1 minute fastestInterval, a 45 meter smallestDisplacement, and PRIORITY_BALANCED_POWER_ACCURACY priority. Call startMonitoringLocation(locationRequest) and pass your own LocationRequest object if you would like different settings.
+Start monitoring location by calling `startMonitoringLocation()`. This uses a 5 minute interval, 1 minute `fastestInterval`, a 45 meter `smallestDisplacement`, and `PRIORITY_BALANCED_POWER_ACCURACY` priority. Call `startMonitoringLocation(locationRequest)` and pass your own `LocationRequest` object if you would like different settings.
 
 ```java
 // start location monitor
