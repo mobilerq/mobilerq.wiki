@@ -131,3 +131,51 @@ private BroadcastReceiver offersReceiver = new BroadcastReceiver() {
     }
 };
 ```
+
+# Displaying Content
+
+MrqOfferViewFragment (included with the Android MrqSdk) should be used to display offers within your app. It extends [WebViewFragment](https://developer.android.com/reference/android/webkit/WebViewFragment.html). It registers for MrqSdk.OFFERS_NOTIFICATION messages, loading new offers and counting views as appropriate.
+
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <fragment android:name="com.mobilerq.android.sdk.MrqOfferViewFragment"
+              android:id="@+id/mrq_offer_fragment"
+              android:layout_weight="1"
+              android:layout_width="0dp"
+              android:layout_height="match_parent" />
+</LinearLayout>
+```
+
+# Location Monitoring
+
+The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using startMonitoringLocation() and stopMonitoringLocation(). Start by adding permissions for location services to your manifest and MrqLocationService to application portion of the manifest. The MrqLocationService uses the Google Fused location provider.
+
+```xml
+<!-- Use ACCESS_FINE_LOCATION if GPS is necessary -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+<application...
+
+    <service android:name="com.mobilerq.android.sdk.MrqLocationService" android:label="Location Update Service"/>
+
+</application>
+```
+
+Start monitoring location by calling startMonitoringLocation(). This uses a 5 minute interval, 1 minute fastestInterval, a 45 meter smallestDisplacement, and PRIORITY_BALANCED_POWER_ACCURACY priority. Call startMonitoringLocation(locationRequest) and pass your own LocationRequest object if you would like different settings.
+
+```java
+// start location monitor
+mrqSdk.startMonitoringLocation();
+
+// stop location monitor
+mrqSdk.stopMonitoringLocation();
+```
+
+Alternatively, you can manually update the location using `updateLocation(Location location)`. Use this option if you’re already tracking location in the application.
+
+# More Questions?
+
+We're happy to help. Send questions to support@mobilerq.com.
