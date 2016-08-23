@@ -22,7 +22,7 @@ You need to add the MrqSdk to your project and configure link in a few libraries
 dependencies {
     compile project(':mrq-sdk-android-x.x.x')
     compile 'com.android.support:support-v4:21.+'
-    compile 'com.google.android.gms:play-services:6.5.+'
+    compile 'com.google.android.gms:play-services:7.5.0'
 }
 ```
 
