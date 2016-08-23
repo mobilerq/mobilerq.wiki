@@ -11,9 +11,9 @@ This document provides a basic introduction to working with the MobileRQ iOS SDK
 
 If you have any questions or comments, feel free to email support@mobilerq.com and we will help you in any way we can.
 
-# XCode Project Setup
+# Xcode Project Setup
 
-You need to add the MobileRQ iOS SDK to your XCode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
+You need to add the MobileRQ iOS SDK to your Xcode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
 
 [[new-single-view-project.png]]
 
@@ -31,7 +31,7 @@ The MobileRQ iOS SDK library uses Objective-C categories. You add the `-ObjC` li
 
 [[linker-flags.png]]
 
-Next link required libraries. Select the Project Target > Build Phases > Link Binary with Libraries and add the following:
+Next link required libraries. Select the **Project Target > Build Phases > Link Binary with Libraries** and add the following:
 
 * libMRQSDK-<version>.a
 * CoreLocation.framework
@@ -103,7 +103,21 @@ Now that AppDelegate adopts the `MRQSDKDelegate` protocol you need to implement 
 @end
 ```
 
-This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring `MRQSDK`, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. You could run the app now, but it won't display content, yet. You need to add a view.
+This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring `MRQSDK`, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. 
+
+At this point you can test that your app is linking with the library and communicating with MobileRQ servers. It won't display content, yet. For that you need a view.
+
+[[run1.png]]
+
+In the Xcode output window you should see something like `2016-08-23 11:17:15.732 Doughnut[5516:118078] New content matches! 0`. This tells us that MobileRQ is not matching content. To match content we need to add a campaign using [MobileRQ](https://app.mobilerq.com). The following is a basic checklist for creating a campaign from scratch:
+
+1. [Create new content](https://app.mobilerq.com/admin/creative/new.html), including an image and copy, to be delivered to our Doughnut app
+2. [Create a new audience](https://app.mobilerq.com/admin/audience/new.html) that targets our "sprinkles" tag
+3. [Create a new in-app display campaign](https://app.mobilerq.com/admin/campaign/new.html) and add your creative, audience, and app, and be sure to check **Ready to go live**
+
+Run Doughnut again. This time in the Xcode output window you should see something like `2016-08-23 11:17:15.732 Doughnut[5516:118078] New content matches! 1`. You got content!
+
+[[run2.png]]
 
 ## MobileRQ Content Views
 
