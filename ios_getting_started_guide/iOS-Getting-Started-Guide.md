@@ -5,27 +5,29 @@ The MobileRQ iOS SDK enables iOS application developers to interact with MobileR
 * Collect data you share and sends it to the MobileRQ service
 * Process responses from the MobileRQ service
 * Process push messages sent by the MobileRQ service
-* Display rich content within the app
+* Display rich content within your app
 
-We hope this document gets you up and running with the MobileRQ iOS SDK quickly. If you have any questions or comments, feel free to email support@mobilerq.com and we will help you in any way we can.
+This document provides a basic introduction to working with the MobileRQ iOS SDK. For detailed technical documentation, see the header files (`*.h`) and the API documentation included with the SDK distribution.
+
+If you have any questions or comments, feel free to email support@mobilerq.com and we will help you in any way we can.
 
 # XCode Project Setup
 
-You need to add the MRQSDK to your XCode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
+You need to add the MobileRQ iOS SDK to your XCode project and link a few libraries. In this guide, we will start with a new Single View Application project called Doughnut.
 
 [[new-single-view-project.png]]
 
 [[new-project-options.png]]
 
-## Add MRQSDK Library to Your Project
+## Add MobileRQ iOS SDK Library to Your Project
 
-Using Finder, drag and drop the contents of MRQSDK-<version>.zip into your Xcode project. Make sure “Copy items if needed", "create groups”, and your target are checked.
+Download the latest [MobileRQ iOS SDK](https://github.com/mobilerq/mobilerq/tree/master/dist/mrq-sdk-ios). Unpack the file contents to the location of your choice. Using Finder, drag and drop the contents of `MRQSDK-<version>.zip` into your Xcode project. Make sure “Copy items if needed", "create groups”, and your target are checked.
 
 [[add-files-options.png]]
 
 ## Link Libraries
 
-The MRQSDK library uses Objective-C categories. You add the `-ObjC` linker flag to your project, otherwise you will see "unrecognized selector" error when you call MRQSDK methods. Select your project and then select Build Settings. Search for the setting Other Linker Flags or find it in the Linking section. Add `-ObjC` to the Other Linker Flags in Build Settings.
+The MobileRQ iOS SDK library uses Objective-C categories. You add the `-ObjC` linker flag to your project, otherwise you will see "unrecognized selector" error when you send `MRQSDK` messages. Select your project and then select Build Settings. Search for the setting Other Linker Flags or find it in the Linking section. Add `-ObjC` to the Other Linker Flags in Build Settings.
 
 [[linker-flags.png]]
 
@@ -81,7 +83,7 @@ Now that AppDelegate adopts the `MRQSDKDelegate` protocol you need to implement 
   NSArray *trips = @[ trip ];
   return @{
     kMRQUserTrips : trips,
-    kMRQTags : @[ @"sprinkles" ],
+    kMRQTags : @[ @"sprinkles" ], // tags
     kMRQProperties : @{@"favouriteColour" : @"liquorice"}, // context property
   };
 }
@@ -93,17 +95,15 @@ Now that AppDelegate adopts the `MRQSDKDelegate` protocol you need to implement 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-  // configure MRQSDK
   [MRQSDK shared].clientID = @"ece97064-b901-46e6-9bb5-c40d60a2e0db";
   [MRQSDK shared].delegate = self;
-  // refresh content
   [[MRQSDK shared] refresh];
   return YES;
 }
 @end
 ```
 
-This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring MRQSDK, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. You could run the app now, but it won't display content, yet. You need to add a view.
+This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring `MRQSDK`, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. You could run the app now, but it won't display content, yet. You need to add a view.
 
 ## MobileRQ Content Views
 
@@ -119,9 +119,9 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 
 ### MrqViewControler
 
-`MrqViewControler` is the supertype of both `MRQContentTableViewController` and `MRQSlotViewController`, and it provides properties and functionality needed by both controls.
+`MrqViewControler` is the supertype of both `MRQContentTableViewController` and `MRQSlotViewController`, and it provides properties and functionality needed by both controls:
 
-* Automatic refresh of new content received from MobilerRQ services.
+* Automatic refresh of new content received from MobileRQ services.
 
 * Optional property `slotName` sets the slot name for content displayed in this control. Only content designated for the this slot name will be displayed in this control. If `slotName` is `null`, only content not assigned a slot will be displayed in this control. For more information on slots, see [MobileRQ Slots User Guide](http://example.com/todo).
 
@@ -131,5 +131,53 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 
 * Optional property `noContentView` which defines what should be displayed when there is no matching content available.
 
-Please see `MrqViewControler.h` and the accompanying documentation for detailed information about this class.
+### MRQViewControllerDelegate
 
+`MRQViewControllerDelegate` is used by `MrqViewController` to handle content view and tap events. `MRQViewControllerDefaultDelegate` is a default implementation of `MRQViewControllerDelegate` that handles view and tap events as follows:
+
+* `didViewContent:withView:withSdk:`: An API call is made to MobileRQ to record the transaction
+* `didTapContent:withView:withSdk:`: An API call is made to MobileRQ to record the transaction, and the content URL is opened on the device
+
+View and tap analytic data is available in your [Dashboard](https://app.mobilerq.com/admin/dashboard.html).
+
+Many applications will use `MRQViewControllerDefaultDelegate` as-is. For our Doughnut sample app, we will extend `MRQViewControllerDefaultDelegate` to add basic logging functionality.
+
+Add `CustomViewControllerDelegate.h` to your project as follows:
+
+```objc
+#import "MRQViewController.h"
+#import <Foundation/Foundation.h>
+
+@interface CustomViewControllerDelegate : MRQViewControllerDefaultDelegate
+
+@end
+```
+
+Add `CustomViewControllerDelegate.m` to your project as follows:
+
+```objc
+#import "CustomViewControllerDelegate.h"
+
+/**
+ * This class demonstrates a custom MRQViewControllerDelegate implementation for
+ * handling content view and tap events. Note that this implementation subclasses
+ * MRQViewControllerDefaultDelegate, which provides the default view counting behavior.
+ */
+@implementation CustomViewControllerDelegate
+
+- (void)didViewContent:(MRQContent *)content withView:(MRQContentView *)view withSdk:(MRQSDK *)sdk
+{
+  NSLog(@"CustomViewControllerDelegate didViewContent:withView:withSdk:");
+  [super didViewContent:content withView:view withSdk:sdk];
+}
+
+- (void)didTapContent:(MRQContent *)content withView:(MRQContentView *)view withSdk:(MRQSDK *)sdk
+{
+  NSLog(@"CustomViewControllerDelegate didTapContent:withView:withSdk:");
+  [super didTapContent:content withView:view withSdk:sdk];
+}
+
+@end
+```
+
+Later, when we instantiate content controls, we will inject our custom delegate by setting `MrqViewController` property `delegate` to an instance of `CustomViewControllerDelegate`.
