@@ -108,34 +108,9 @@ You can set the Customer ID using the following:
 mrqSdk.setCustomerId("your-customer-id");
 ```
 
-# Reacting When New Content is Available
-
-An [Intent](https://developer.android.com/reference/android/content/Intent.html) with the action `MrqSdk.OFFERS_NOTIFICATION` is published when offers have been successfully refreshed from the MobileRQ Offer Server. If you would like to update a badge or other offer indication in your application, or inform the user when new offers are available, you may setup a BroadcastReceiver for `MrqSdk.OFFERS_NOTIFICATION` Intents.
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-
-    //...
-
-    registerReceiver(offersReceiver, new IntentFilter(MrqSdk.OFFERS_NOTIFICATION));
-
-}
-
-private BroadcastReceiver offersReceiver = new BroadcastReceiver() {
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        final Integer offerCount = intent.getIntExtra(MrqSdk.OFFER_COUNT, 0);
-        // inform the user that offerCount offers are available
-    }
-};
-```
-
 # Displaying Content
 
-
-MobileRQ provides two out of the box [Fragments](https://developer.android.com/guide/components/fragments.html) to help you get content showing up in your app:
+The MobileRQ SDK provides two out of the box [Fragments](https://developer.android.com/guide/components/fragments.html) to help you get content showing up in your app:
 `MrqContentListFragment` and `MrqSlotFragment`. The Android Support Library equivalents are `MrqSupportContentListFragment` and `MrqSupportSlotFragment`. Determining which Fragment to use depends on the requirements of your application. Many applications will use both. The following table summarizes the differences between the two controls.
 
 |                    | MrqContentListFragment            | MrqSlotFragment              |
@@ -156,10 +131,32 @@ To add a MobileRQ Fragment to an xml layout file, you might do something similar
   android:layout_height="match_parent"/>
 ```
 
-To create a MobileRQ Fragment programmatically, you should use the static `newInstance` constructors provided. 
+To create a MobileRQ Fragment programmatically, you should use the static `newInstance` constructors provided.
 
 ```java
 MrqContentListFragment.newInstance(null, 100);
+```
+
+# Reacting When New Content is Available
+
+In order to be alerted when MobileRQ served content is changed, you should register a listener. The SDK provides a
+`OnContentUpdateListener` interface, which contains a `onContentUpdate` callback method that you implement. This
+method is called whenever the device receives new MobileRQ content. To register a listener, you should use the
+static method `registerContentUpdateListener`.
+
+Here is a simple example demonstrating how to register to receive content change callbacks in an `Activity`
+
+```java
+public class MainActivity extends Activity implements MrqSdk.OnContentUpdateListener {
+
+    //...
+    
+    @Override
+    public void onContentUpdate(List<MrqContent> content) {
+        Log.i("MainActivity", "Found " + content.size() + " content!");
+        MrqSdk.registerContentUpdateListener(this, this);
+    }
+}
 ```
 
 # Location Monitoring
