@@ -236,6 +236,7 @@ In order to instantiate and wire-up the `MRQContentTableViewController`complete 
 	  self.delegate = [CustomViewControllerDelegate alloc];
 	}
 	
-	@end```
+	@end
+   ```
 	
 Now you can run your app in the simulator and see matching content. You should also see log messages indicating your custom delegate is receiving view and tap events.
