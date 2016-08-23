@@ -42,9 +42,7 @@ Next link required libraries. Select the **Project Target > Build Phases > Link 
 
 [[link-libraries.png]]
 
-# Sample App Implementation
-
-## Connecting Delegate and Client ID
+# Connecting to MobileRQ
 
 Your app must implement the `MRQSDKDelegate` protocol. `MRQSDKDelegate` defines the methods your app will use to share data for targeting and be notified when new content is available. Any object in your app may adopt the `MRQSDKDelegate` protocol. In this example we'll use `AppDelegate`. 
 
@@ -105,21 +103,21 @@ Now that AppDelegate adopts the `MRQSDKDelegate` protocol you need to implement 
 
 This very basic implementation shares a single tag with the MobileRQ service called "sprinkles" and logs the number of matches sent by the MobileRQ service. After configuring `MRQSDK`, this example calls `[[MRQSDK shared] refresh]` which sends the current app context to the MobileRQ service and downloads matching content. 
 
-At this point you can test that your app is linking with the library and communicating with MobileRQ servers. It won't display content, yet. For that you need a view.
+At this point you can test that your app is linking with the library and communicating with MobileRQ servers. It won't display content, yet. For that you need a view. Run your Doughnut:
 
 [[run1.png]]
 
 In the Xcode output window you should see something like `2016-08-23 11:17:15.732 Doughnut[5516:118078] New content matches! 0`. This tells us that MobileRQ is not matching content. To match content we need to add a campaign using [MobileRQ](https://app.mobilerq.com). The following is a basic checklist for creating a campaign from scratch:
 
-1. [Create new content](https://app.mobilerq.com/admin/creative/new.html), including an image and copy, to be delivered to our Doughnut app
-2. [Create a new audience](https://app.mobilerq.com/admin/audience/new.html) that targets our "sprinkles" tag
+1. [Create new content](https://app.mobilerq.com/admin/creative/new.html), including an image and copy, to be delivered to your app
+2. [Create a new audience](https://app.mobilerq.com/admin/audience/new.html) that targets the "sprinkles" tag
 3. [Create a new in-app display campaign](https://app.mobilerq.com/admin/campaign/new.html) and add your creative, audience, and app, and be sure to check **Ready to go live**
 
 Run Doughnut again. This time in the Xcode output window you should see something like `2016-08-23 11:17:15.732 Doughnut[5516:118078] New content matches! 1`. You got content!
 
 [[run2.png]]
 
-## MobileRQ Content Views
+# MobileRQ Content Views
 
 MobileRQ iOS SDK provides two separate user interface controls for displaying matching content to end-users of your application. Which control you choose depends on the requirements of your application. Many applications will use both. The following table summarizes the differences between the two controls. See the sections that follow for detailed steps getting started with each control.
 
@@ -131,7 +129,7 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 | Aspect ratio       | Aspect ratio is maintained        | Aspect ratio is maintained         |
 | Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
 
-### MrqViewControler
+## MrqViewControler
 
 `MrqViewControler` is the supertype of both `MRQContentTableViewController` and `MRQSlotViewController`, and it provides properties and functionality needed by both controls:
 
@@ -145,7 +143,7 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 
 * Optional property `noContentView` which defines what should be displayed when there is no matching content available.
 
-### MRQViewControllerDelegate
+## MRQViewControllerDelegate
 
 `MRQViewControllerDelegate` is used by `MrqViewController` to handle content view and tap events. `MRQViewControllerDefaultDelegate` is a default implementation of `MRQViewControllerDelegate` that handles view and tap events as follows:
 
@@ -154,9 +152,7 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 
 View and tap analytic data is available in your [Dashboard](https://app.mobilerq.com/admin/dashboard.html).
 
-Many applications will use `MRQViewControllerDefaultDelegate` as-is. For our Doughnut sample app, we will extend `MRQViewControllerDefaultDelegate` to add basic logging functionality.
-
-Add `CustomViewControllerDelegate.h` to your project as follows:
+Many applications will use `MRQViewControllerDefaultDelegate` as-is. For our Doughnut sample app, we will extend `MRQViewControllerDefaultDelegate` to add basic logging. Add `CustomViewControllerDelegate.h` to your project as follows:
 
 ```objc
 #import "MRQViewController.h"
@@ -195,3 +191,51 @@ Add `CustomViewControllerDelegate.m` to your project as follows:
 ```
 
 Later, when we instantiate content controls, we will inject our custom delegate by setting `MrqViewController` property `delegate` to an instance of `CustomViewControllerDelegate`.
+
+*Notice to users of MobileRQ iOS SDK versions 1.3 and earlier: `MRQContentTableViewDelegate` has been replaced with `MRQViewControllerDelegate`. You will need to update your application code before you can build with version 1.4. `MRQContentTableViewDelegate` is a more general interface than `MRQContentTableViewDelegate`.*
+
+##MRQContentTableViewController
+
+In order to instantiate and wire-up the `MRQContentTableViewController`complete the following steps:
+
+1. Update `ViewController.h` to include `MRQContentTableViewController.h` and extend `MRQContentTableViewController`:
+
+   ```objc
+   #import <UIKit/UIKit.h>
+   #import "MRQContentTableViewController.h"
+   
+   @interface ViewController : MRQContentTableViewController
+
+   @end
+   ```
+
+2. Add a `UITableView` as a subview to your view controller. Select the `Main.storyboard` in your app. In the **Object Library**, select a `UITableView` and drag it into your view. Add constraints to the table view as follows so it fills the entire view:
+
+   [[tableconstraints.png]]
+
+3. Next, connect the controller to the `UITableView`. Press and hold the control key, then click the view controller and drag to the table view. Release both buttons and select the tableView outlet.
+
+   [[tablecontrollertoview.png]]
+
+   Make sure the connections are linked properly by selecting the table view controller. In the utility area you can view connections in the **Connection Inspector**. Verify the controller `tableView` outlet is connected to the table view.
+   
+4. Finally, connect the custom delegate we created earlier to your view controller. Update `ViewController.m` thusly:
+
+   ```objc
+   #import "ViewController.h"
+	#import "CustomViewControllerDelegate.h"
+	
+	@interface ViewController ()
+	
+	@end
+	
+	@implementation ViewController
+	
+	- (void)viewDidLoad {
+	  [super viewDidLoad];
+	  self.delegate = [CustomViewControllerDelegate alloc];
+	}
+	
+	@end```
+	
+Now you can run your app in the simulator and see matching content. You should also see log messages indicating your custom delegate is receiving view and tap events.
