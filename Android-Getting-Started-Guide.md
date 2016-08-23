@@ -47,7 +47,7 @@ public class ExampleApplication extends Application {
     private static final String clientId = "00000000-0000-0000-0000-000000000000";
 
     private MrqSdk mrqSdk = new MrqSdk();
-   
+
     @Override
     public void onCreate(){
         super.onCreate();
@@ -75,7 +75,7 @@ public class MainActivity extends Activity implements MrqSdkListener, MrqDataPro
         mrqSdk.refreshOffers(); // optional
     }
 
-    @Override  // from MrqDataProvider
+   @Override  // from MrqDataProvider
     public MrqUserContext currentUserContext() {
         // Build MrqUserContext
         Map<String,String> properties = new HashMap<String,String>();
@@ -134,19 +134,32 @@ private BroadcastReceiver offersReceiver = new BroadcastReceiver() {
 
 # Displaying Content
 
-`MrqOfferViewFragment` (included with the Android MrqSdk) should be used to display offers within your app. It extends [WebViewFragment](https://developer.android.com/reference/android/webkit/WebViewFragment.html). It registers for `MrqSdk.OFFERS_NOTIFICATION` messages, loading new offers and counting views as appropriate.
+
+MobileRQ provides two out of the box [Fragments](https://developer.android.com/guide/components/fragments.html) to help you get content showing up in your app:
+`MrqContentListFragment` and `MrqSlotFragment`. The Android Support Library equivalents are `MrqSupportContentListFragment` and `MrqSupportSlotFragment`. Determining which Fragment to use depends on the requirements of your application. Many applications will use both. The following table summarizes the differences between the two controls.
+
+|                    | MrqContentListFragment            | MrqSlotFragment              |
+| ------------------ | --------------------------------- | ---------------------------------- |
+| Number of contents | Any number of matching contents   | Exactly 1 or 0 matching content    |
+| Scaling            | Scaled to fit control width       | Scaled to fill control             |
+| Cropping           | Content is never cropped          | Content is cropped to fill control |
+| Aspect ratio       | Aspect ratio is maintained        | Aspect ratio is maintained         |
+| Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
+
+To add a MobileRQ Fragment to an xml layout file, you might do something similar to the following:
 
 ```xml
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent">
-    <fragment android:name="com.mobilerq.android.sdk.MrqOfferViewFragment"
-              android:id="@+id/mrq_offer_fragment"
-              android:layout_weight="1"
-              android:layout_width="0dp"
-              android:layout_height="match_parent" />
-</LinearLayout>
+<fragment android:name="com.mobilerq.android.sdk.MrqContentListFragment"
+  xmlns:mrq="http://schemas.android.com/apk/res-auto"
+  android:id="@+id/promotions_list"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"/>
+```
+
+To create a MobileRQ Fragment programmatically, you should use the static `newInstance` constructors provided. 
+
+```java
+MrqContentListFragment.newInstance(null, 100);
 ```
 
 # Location Monitoring
