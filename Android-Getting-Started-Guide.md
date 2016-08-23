@@ -15,7 +15,7 @@ You need to add the MrqSdk to your project and configure link in a few libraries
 
 1. Open Android Studio
 2. Go to File > New Module > Import from .JAR or .AAR Package
-3. Select mrq-sdk-android-x.x.x.jar you downloaded
+3. Select mrq-sdk-android-x.x.x.aar you downloaded
 4. Add MrqSdk, Android Support v4 library (21 or newer), and Google Play Services (6.5 or newer) as dependencies to your build.gradle file and sync the project. Your dependencies should look something like this:
 
 ```gradle
