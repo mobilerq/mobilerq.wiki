@@ -216,7 +216,7 @@ public class MainActivity extends Activity implements MrqSdk.OnContentUpdateList
 
 # Wiring up Click Events
 
-By default, when a user taps MobileRQ served content that contains a `URL` (defined on the [Content Edit Page](https://app.mobilerq.com/admin/creative/new.html)), the SDK will attempt to open the `URL` on the device's default web browser, and record a `Click` metric.
+By default, when a user taps MobileRQ served content that contains a `URL` (set in the [Content Edit Page](https://app.mobilerq.com/admin/creative/new.html)), the SDK will attempt to open the `URL` on the device's default web browser, and record a `Click` metric. Occasionally, you might want to override this behavior.
 
 # Location Monitoring
 
