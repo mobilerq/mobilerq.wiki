@@ -58,7 +58,7 @@ public class ExampleApplication extends Application {
 
 # Interfaces to Implement
 
-There are two interfaces you will need to implement. The `MrqSdkListener` can be implemented to give any [Activity](https://developer.android.com/reference/android/app/Activity.html) a reference to your MrqSdk instance. Its `onMrqSdkListenerActivityCreated()` method will be called with a reference to MrqSdk whenever the activity is created. At a minimum, you will need to use `onMrqSdkListenerActivityCreated()` to provide your implementation of `MrqDataProvider` to MrqSdk. Retain a reference to the MrqSdk instance so that you can call `refreshOffers()` as appropriate.
+There are two interfaces you will need to implement. The `MrqSdkListener` can be implemented to give any [Activity](https://developer.android.com/reference/android/app/Activity.html) a reference to your MrqSdk instance. Its `onMrqSdkListenerActivityCreated()` method will be called with a reference to MrqSdk whenever the activity is created. At a minimum, you will need to use `onMrqSdkListenerActivityCreated()` to provide your implementation of `MrqDataProvider` to MrqSdk. Retain a reference to the MrqSdk instance so that you can call `refresh()` as appropriate.
 
 The `MrqDataProvider` interface must be implemented so that MrqSdk can collect data about the user’s context. Typically you would implement it in your MainActivity and call `MrqSdk.setDataProvider()` in `onMrqSdkListenerActivityCreated()`.
 
@@ -72,7 +72,6 @@ public class MainActivity extends Activity implements MrqSdkListener, MrqDataPro
         this.mrqSdk = mrqSdk;  // save reference to MrqSdk for later use
         mrqSdk.setDataProvider(this);
         mrqSdk.startMonitoringLocation(); // optional
-        mrqSdk.refreshOffers(); // optional
     }
 
    @Override  // from MrqDataProvider
@@ -84,6 +83,12 @@ public class MainActivity extends Activity implements MrqSdkListener, MrqDataPro
         return new MrqUserContext(properties, tags, events);
     }
 }
+```
+
+Once you have your `MrqSdk` all wired up, getting new content is easy! Simply call `refresh()`:
+
+```java
+mrqSdk.refresh();
 ```
 
 # Tracking Customer
@@ -177,10 +182,10 @@ protected void onCreate(Bundle savedInstanceState) {
 
 # Reacting When New Content is Available
 
-In order to be alerted when MobileRQ served content is changed, you should register a listener. The SDK provides a
+In order to be alerted when MobileRQ served content is changed, you can register a listener. The SDK provides a
 `OnContentUpdateListener` interface, which contains a `onContentUpdate` callback method that you implement. This
 method is called whenever the device receives new MobileRQ content. To register a listener, you should use the
-static method `registerContentUpdateListener`.
+static method `registerContentUpdateListener()`.
 
 Here is a simple example demonstrating how to register to receive content change callbacks in an `Activity`
 
@@ -190,12 +195,28 @@ public class MainActivity extends Activity implements MrqSdk.OnContentUpdateList
     //...
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        MrqSdk.registerContentUpdateListener(this, this); //register the listener
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        MrqSdk.unregisterContentUpdateListener(this, this); //unregister the listener
+    }
+
+    @Override
     public void onContentUpdate(List<MrqContent> content) {
+        //content was updated
         Log.i("MainActivity", "Found " + content.size() + " content!");
-        MrqSdk.registerContentUpdateListener(this, this);
     }
 }
 ```
+
+# Wiring up Click Events
+
+By default, when a user taps MobileRQ served content that contains a `URL` (defined on the [Content Edit Page](https://app.mobilerq.com/admin/creative/new.html)), the SDK will attempt to open the `URL` on the device's default web browser, and record a `Click` metric.
 
 # Location Monitoring
 
