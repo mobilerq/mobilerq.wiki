@@ -196,7 +196,7 @@ Later, when we instantiate content controls, we will inject our custom delegate 
 
 ##MRQContentTableViewController
 
-In order to instantiate and wire-up the `MRQContentTableViewController`complete the following steps:
+In order to instantiate and wire-up the `MRQContentTableViewController` complete the following steps:
 
 1. Update `ViewController.h` to include `MRQContentTableViewController.h` and extend `MRQContentTableViewController`:
 
@@ -209,7 +209,7 @@ In order to instantiate and wire-up the `MRQContentTableViewController`complete 
    @end
    ```
 
-2. Add a `UITableView` as a subview to your view controller. Select the `Main.storyboard` in your app. In the **Object Library**, select a `UITableView` and drag it into your view. Add constraints to the table view as follows so it fills the entire view:
+2. Add a `UITableView` as a subview to your view controller. Select the `Main.storyboard` in your app to access **Interface Builder**. In the **Object Library**, select a `UITableView` and drag it into your view. Add constraints to the table view as follows so it fills the entire view:
 
    [[tableconstraints.png]]
 
@@ -240,3 +240,31 @@ In order to instantiate and wire-up the `MRQContentTableViewController`complete 
    ```
 	
 Now you can run your app in the simulator and see matching content. You should also see log messages indicating your custom delegate is receiving view and tap events.
+
+[[success1.png]]
+
+##MRQSlotViewController
+
+In the previous section we used `MRQContentTableViewController` to display a list of matching content in our Doughnut sample application. Next, will replace `MRQContentTableViewController` with `MRQSlotViewController`. `MRQSlotViewController` has some important differences:
+
+* `MRQSlotViewController` displays at most one piece of matching content
+* `MRQSlotViewController` displays content such that it fills the entire content area of the control (cropping the content if necessary)
+
+Note that `MRQContentTableViewController` and `MRQSlotViewController` are both subtypes of `MrqViewControler` which provides common functionality needed by both.
+
+To update our Doughnut sample application, complete the following steps:
+
+1. Update `ViewController.h` to include `MRQSlotViewController.h` and extend `MRQSlotViewController`:
+
+   ```objc
+   #import <UIKit/UIKit.h>
+   #import "MRQSlotViewController.h"
+   
+   @interface ViewController : MRQSlotViewController
+
+   @end
+   ```
+
+2. The `UITableView` we added for `MRQContentTableViewController` is no longer necessary. Using *Interface Builder*, select the `UITableView`, and press **Delete**.
+
+[[success2.png]]
