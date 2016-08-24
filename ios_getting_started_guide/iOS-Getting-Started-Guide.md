@@ -129,13 +129,13 @@ MobileRQ iOS SDK provides two separate user interface controls for displaying ma
 | Aspect ratio       | Aspect ratio is maintained        | Aspect ratio is maintained         |
 | Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
 
-## MrqViewControler
+## MrqViewController
 
-`MrqViewControler` is the supertype of both `MRQContentTableViewController` and `MRQSlotViewController`, and it provides properties and functionality needed by both controls:
+`MrqViewController` is the supertype of both `MRQContentTableViewController` and `MRQSlotViewController`, and it provides properties and functionality needed by both controls:
 
 * Automatic refresh of new content received from MobileRQ services.
 
-* Optional property `slotName` sets the slot name for content displayed in this control. Only content designated for the this slot name will be displayed in this control. If `slotName` is `null`, only content not assigned a slot will be displayed in this control. For more information on slots, see [MobileRQ Slots User Guide](http://example.com/todo).
+* Optional property `slotName` sets the slot name for content displayed in this control. Only content designated for the this slot name will be displayed in this control. If `slotName` is `null`, only content not assigned a slot will be displayed in this control. For more information on slots, see [MobileRQ Slots User Guide](http://example.com/todo). `slotName` may be set using **Interface Builder** (as a **User Defined Runtime Attribute**), or programmatically.
 
 * Message `selectContent` filters content before being displayed to the user. By default, this message implements the slot name filtering logic described above. Applications needing fine control over content filtering should overwrite this message.
 
@@ -194,7 +194,7 @@ Later, when we instantiate content controls, we will inject our custom delegate 
 
 *Notice to users of MobileRQ iOS SDK versions 1.3 and earlier: `MRQContentTableViewDelegate` has been replaced with `MRQViewControllerDelegate`. You will need to update your application code before you can build with version 1.4. `MRQContentTableViewDelegate` is a more general interface than `MRQContentTableViewDelegate`.*
 
-##MRQContentTableViewController
+## MRQContentTableViewController
 
 In order to instantiate and wire-up the `MRQContentTableViewController` complete the following steps:
 
@@ -243,14 +243,14 @@ Now you can run your app in the simulator and see matching content. You should a
 
 [[success1.png]]
 
-##MRQSlotViewController
+## MRQSlotViewController
 
-In the previous section we used `MRQContentTableViewController` to display a list of matching content in our Doughnut sample application. Next, will replace `MRQContentTableViewController` with `MRQSlotViewController`. `MRQSlotViewController` has some important differences:
+In the previous section we used `MRQContentTableViewController` to display a list of matching content in our Doughnut sample application. Next, we will replace `MRQContentTableViewController` with `MRQSlotViewController`. `MRQSlotViewController` has some important differences:
 
 * `MRQSlotViewController` displays at most one piece of matching content
 * `MRQSlotViewController` displays content such that it fills the entire content area of the control (cropping the content if necessary)
 
-Note that `MRQContentTableViewController` and `MRQSlotViewController` are both subtypes of `MrqViewControler` which provides common functionality needed by both.
+Note that `MRQContentTableViewController` and `MRQSlotViewController` are both subtypes of `MrqViewController` which provides common functionality needed by both.
 
 To update our Doughnut sample application, complete the following steps:
 
@@ -268,3 +268,49 @@ To update our Doughnut sample application, complete the following steps:
 2. The `UITableView` we added for `MRQContentTableViewController` is no longer necessary. Using *Interface Builder*, select the `UITableView`, and press **Delete**.
 
 [[success2.png]]
+
+## Troubleshooting
+
+*Xcode Log Error "unrecognized selector"* - Make sure you added `-ObjC` to your project linker settings. See [Building Objective-C static libraries with categories](https://developer.apple.com/library/mac/qa/qa1490/_index.html).
+
+*Xcode Linker Error "undefined symbols for architecture"* - Make sure each Xcode target that links `libMRQSDK-<version>.a` (including tests) also link all other libraries described in the "Link Libraries" section.
+
+# Monitoring App Location
+
+*Note: Apple has indicated that it may reject applications that use iOS Core Location framework to deliver targeted ads without otherwise enhancing the application's features. If you access the user's location primarily for the purpose of delivering ads using this SDK, the App Store team may reject your application on these grounds.*
+
+ MobileRQ iOS SDK provides two options for monitoring location. You can let the it monitor significant location changes in the background, or your app can monitor location and share updates with MobileRQ iOS SDK. The MobileRQ iOS SDK uses significant location changes to conserve device power, but only receives updates when the device moves 100 meters or more. Your app may have more accurate location updates to share with MobileRQ. [Learn more about getting user location with iOS](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/CoreLocation/CoreLocation.html).
+
+## Starting MRQSDK Location Monitor
+
+ Before you can start location monitoring you must add `NSLocationAlwaysUsageDescription` to the `Info.plist` file. The value of `NSLocationAlwaysUsageDescription` is the message your app will display when it requests authorization to monitor location. [Learn more about `NSLocationAlwaysUsageDescription`](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW18).
+
+It is best to start location monitoring when the application starts. Do this by adding `startMonitoringLocation` to `AppDelegate application:didFinishLaunchingWithOptions:`. This ensures location monitoring is monitoring even when your app is launched from the background. See the following example:
+
+```objc
+#import "AppDelegate.h"
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    
+    // set up your app…
+    
+    // start MRQSDK monitor
+    [[MRQSDK shared] startMonitoringLocation];
+  
+    return YES;
+}
+
+@end
+```
+
+Calling `startMonitoringLocation` immediately starts monitoring significant location changes. The first time this runs on a device it will prompt the user for authorization to monitor location. You may like to avoid prompting for authorization the very first time the app runs. If so, instead use `startMonitoringLocationIfAuthorized`, which will only start monitoring location if the app has been authorized. This allows you to delay calling `startMonitoringLocation` until later. Since `startMonitoringLocationIfAuthorized` does not collect authorization, you must call `startMonitoringLocation` in your app at least once to enable location monitoring.
+
+## Share Location with MobileRQ iOS SDK
+
+Alternatively, you can manually update the location using `updateLocation` and a `CLLocation` from `CLLocationMonitor`. Use this option if you are already tracking location in the application. To share the location your app already has with MobileRQ:
+
+```objc
+[[MRQSDK shared] updateLocation:yourLocation];
+```
