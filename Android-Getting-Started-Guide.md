@@ -110,10 +110,15 @@ mrqSdk.setCustomerId("your-customer-id");
 
 # Displaying Content
 
-The MobileRQ SDK provides two out of the box [Fragments](https://developer.android.com/guide/components/fragments.html) to help you get content showing up in your app:
-`MrqContentListFragment` and `MrqSlotFragment`. The Android Support Library equivalents are `MrqSupportContentListFragment` and `MrqSupportSlotFragment`. Determining which Fragment to use depends on the requirements of your application. Many applications will use both. The following table summarizes the differences between the two controls.
+The MobileRQ SDK provides two out of the box tools to help you get content showing up in your app.
 
-|                    | MrqContentListFragment            | MrqSlotFragment              |
+- **MrqContentListFragment** (or MrqContentListSupportFragment): A [Fragment](https://developer.android.com/guide/components/fragments.html) that is used to display multiple pieces of MobileRQ served content.
+
+- **MrqSlotView**: A [View](https://developer.android.com/reference/android/view/View.html) that is used to display a single piece of MobileRQ served content.
+
+ Determining which tool to use depends on the requirements of your application. Many applications will use both. The following table summarizes the main differences between the two controls.
+
+|                    | MrqContentListFragment            | MrqSlotView                        |
 | ------------------ | --------------------------------- | ---------------------------------- |
 | Number of contents | Any number of matching contents   | Exactly 1 or 0 matching content    |
 | Scaling            | Scaled to fit control width       | Scaled to fill control             |
@@ -121,20 +126,53 @@ The MobileRQ SDK provides two out of the box [Fragments](https://developer.andro
 | Aspect ratio       | Aspect ratio is maintained        | Aspect ratio is maintained         |
 | Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
 
-To add a MobileRQ Fragment to an xml layout file, you might do something similar to the following:
+
+Both `MrqContentListFragment` and `MrqSlotView` can be implemented in your application by either adding it to a xml layout file, or by defining it programmatically. The following sections will provide examples describing how to add these tools to your application. The `slot_name` and `limit` parameters in these examples are optional. By default, a `slot_name` is not assigned, and no `limit` is set.
+
+### Adding a `MrqContentListFragment` to your Application
+
+To add a `MrqContentListFragment` to a xml layout file, simply use the `<fragment>` tag, with the `name` field set appropriately:
 
 ```xml
 <fragment android:name="com.mobilerq.android.sdk.MrqContentListFragment"
   xmlns:mrq="http://schemas.android.com/apk/res-auto"
   android:id="@+id/promotions_list"
   android:layout_width="match_parent"
-  android:layout_height="match_parent"/>
+  android:layout_height="match_parent"
+  mrq:limit="15"
+  mrq:slot_name="Promotions Screen"/>
 ```
 
-To create a MobileRQ Fragment programmatically, you should use the static `newInstance` constructors provided.
+To create a `MrqContentListFragment` programmatically, you should use the static `newInstance` constructor provided:
 
 ```java
-MrqContentListFragment.newInstance(null, 100);
+MrqContentListFragment.newInstance("Promotions Screen", 15);
+```
+
+### Adding a `MrqSlotView` to your Application
+
+`MrqSlotView` is a `View`, so you can use the name directly in the xml layout file:
+
+```xml
+<com.mobilerq.android.sdk.MrqSlotView
+    xmlns:mrq="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shopping_cart_promotion_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    mrq:slot_name="Shopping Cart"/>
+  ```
+
+Here is an example of creating a `MrqSlotView` programmatically in an `Activity`'s `onCreate()` method:
+
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    MrqSlotView view = new MrqSlotView(this);
+    view.setSlotName("Shopping Cart");
+    view.setLoadAnimationEnabled(true);
+    setContentView(view);
+}
 ```
 
 # Reacting When New Content is Available
@@ -150,7 +188,7 @@ Here is a simple example demonstrating how to register to receive content change
 public class MainActivity extends Activity implements MrqSdk.OnContentUpdateListener {
 
     //...
-    
+
     @Override
     public void onContentUpdate(List<MrqContent> content) {
         Log.i("MainActivity", "Found " + content.size() + " content!");
