@@ -214,10 +214,6 @@ public class MainActivity extends Activity implements MrqSdk.OnContentUpdateList
 }
 ```
 
-# Wiring up Click Events
-
-By default, when a user taps MobileRQ served content that contains a `URL` (set in the [Content Edit Page](https://app.mobilerq.com/admin/creative/new.html)), the SDK will attempt to open the `URL` on the device's default web browser, and record a `Click` metric. Occasionally, you might want to override this behavior.
-
 # Location Monitoring
 
 The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using `startMonitoringLocation()` and `stopMonitoringLocation()`. Start by adding permissions for location services to your manifest and `MrqLocationService` to application portion of the manifest. The `MrqLocationService` uses the Google Fused location provider.
