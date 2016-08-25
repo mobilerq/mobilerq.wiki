@@ -117,11 +117,11 @@ mrqSdk.setCustomerId("your-customer-id");
 
 The MobileRQ SDK provides two out of the box tools to help you get content showing up in your app.
 
-- **MrqContentListFragment** (or MrqContentListSupportFragment): A [Fragment](https://developer.android.com/guide/components/fragments.html) that is used to display multiple pieces of MobileRQ served content.
+- **`MrqContentListFragment`** (or `MrqContentListSupportFragment`): A [Fragment](https://developer.android.com/guide/components/fragments.html) that is used to display multiple pieces of MobileRQ served content.
 
-- **MrqSlotView**: A [View](https://developer.android.com/reference/android/view/View.html) that is used to display a single piece of MobileRQ served content.
+- **`MrqSlotView`**: A [View](https://developer.android.com/reference/android/view/View.html) that is used to display a single piece of MobileRQ served content.
 
- Determining which tool to use depends on the requirements of your application. Many applications will use both. The following table summarizes the main differences between the two controls.
+Determining which tool to use depends on the requirements of your application. Many applications will use both. The following table summarizes the main differences between the two controls.
 
 |                    | MrqContentListFragment            | MrqSlotView                        |
 | ------------------ | --------------------------------- | ---------------------------------- |
@@ -140,12 +140,12 @@ To add a `MrqContentListFragment` to a xml layout file, simply use the `<fragmen
 
 ```xml
 <fragment android:name="com.mobilerq.android.sdk.MrqContentListFragment"
-  xmlns:mrq="http://schemas.android.com/apk/res-auto"
-  android:id="@+id/promotions_list"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  mrq:limit="15"
-  mrq:slot_name="Promotions Screen"/>
+    xmlns:mrq="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/promotions_list"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    mrq:limit="15"
+    mrq:slot_name="Promotions Screen"/>
 ```
 
 To create a `MrqContentListFragment` programmatically, you should use the static `newInstance` constructor provided:
@@ -213,6 +213,57 @@ public class MainActivity extends Activity implements MrqSdk.OnContentUpdateList
     }
 }
 ```
+
+# Content Click Handling
+
+By default, when a user taps MobileRQ served content that contains a `URL` (set in the [Content Edit Page](https://app.mobilerq.com/admin/creative/new.html)), the MobileRQ SDK will attempt to open the `URL` in the device's default web browser. Tapping MobileRQ served content without a `URL` will perform no action. Occasionally, you will want to override this behavior to provide custom functionality, such as deep linking. To do this, you need to provide an implementation for the `void onContentClick()` callback method. `onContentClick()` will provide the `MrqContentView` that was clicked, which you can use to determine behavior. How you implement this callback is slightly different for `MrqContentListFragment` and `MrqSlotView`.
+
+### Custom Click Behavior for `MrqContentListFragment`
+
+To override content click behavior in a `MrqContentListFragment`, you need to override its `void onContentClick(ListView l, MrqContentView v)` method. Here is a simple example of how you might create a `MrqContentListFragment` with custom click handling:
+
+```java
+public class DeepLinkingFragment extends MrqContentListFragment {
+
+    //...
+
+    @Override
+    public void onContentClick(ListView l, MrqContentView v) {
+        Log.i("DeepLinkingFragment", "Overriding Click");
+        String destination = v.getContent().getCreativeUrl();
+        if (destination != null) {
+            Log.i("DeepLinkingFragment", "Redirecting to " + destination);
+            //navigate to somewhere in your app!
+        }
+    }
+```
+
+Note: if you override the `onItemClickListener` (without calling `super`) instead of `onContentClick`, MobileRQ will not track the click.
+
+### Custom Click Behavior for `MrqSlotView`
+
+To override content click behavior in a `MrqSlotView`, you need to provide a `MrqSlotView.OnContentClickListener` by using a setter. Here is a simple example of how you might create a `MrqSlotView` with custom click handling:
+
+```java
+MrqSlotView deepLinkingView = new MrqSlotView(this);
+deepLinkingView.setOnContentClickListener(new MrqSlotView.OnContentClickListener() {
+    @Override
+    public void onContentClick(MrqContentView v) {
+        Log.i("MrqSlotView", "Overriding Click");
+        String destination = v.getContent().getCreativeUrl();
+        if (destination != null) {
+            Log.i("MrqSlotView", "Redirecting to " + destination);
+            //navigate to somewhere in your app!
+        }
+    }
+});
+```
+
+Note: if you set the `onClickListener` instead of `onContentClickListener`, MobileRQ will not track the click.
+
+# Location Monitoring
+
+The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using `startMonitoringLocation()` and `stopMonitoringLocation()`. Start by adding permissions for location services to your manifest and `MrqLocationService` to application portion of the manifest. The `MrqLocationService` uses the Google Fused location provider.
 
 # Location Monitoring
 
