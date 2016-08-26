@@ -5,7 +5,7 @@ The MobileRQ Android SDK enables Android application developers to interact with
 * Collect data about the user, their context and the device from the native app
 * Send data to MobileRQ offer server
 * Process responses from the MobileRQ offer servers
-* Display rich HTML5 offers within the app
+* Display rich HTML5 content within the app
 
 We hope this document gets you up and running with the MobileRQ Android SDK quickly. If you have any questions, comments, or complaints, feel free to email support@mobilerq.com and we’ll help in any way we can.
 
@@ -132,7 +132,7 @@ Determining which tool to use depends on the requirements of your application. M
 | Scrolling          | Vertical scrollbars as needed     | No scrollbars                      |
 
 
-Both `MrqContentListFragment` and `MrqSlotView` can be implemented in your application by either adding it to a xml layout file, or by defining it programmatically. The following sections will provide examples describing how to add these tools to your application. The `slot_name` and `limit` parameters in these examples are optional. By default, a `slot_name` is not assigned, and no `limit` is set.
+Both `MrqContentListFragment` and `MrqSlotView` can be implemented in your application by either adding them to a xml layout file, or by defining them programmatically. The following sections will provide examples describing how to add these tools to your application. The `slot_name` and `limit` parameters in the provided examples are optional. By default, a `slot_name` is not assigned, and no `limit` is set.
 
 ### Adding a `MrqContentListFragment` to your Application
 
@@ -167,7 +167,7 @@ MrqContentListFragment.newInstance("Promotions Screen", 15);
     mrq:slot_name="Shopping Cart"/>
   ```
 
-Here is an example of creating a `MrqSlotView` programmatically in an `Activity`'s `onCreate()` method:
+Here is an example demonstrating how to add a `MrqSlotView` to an `Activity` programmatically:
 
 ```java
 @Override
@@ -185,7 +185,7 @@ protected void onCreate(Bundle savedInstanceState) {
 In order to be alerted when MobileRQ served content is changed, you can register a listener. The SDK provides a
 `OnContentUpdateListener` interface, which contains a `onContentUpdate` callback method that you implement. This
 method is called whenever the device receives new MobileRQ content. To register a listener, you should use the
-static method `registerContentUpdateListener()`.
+static method `registerContentUpdateListener()`. Once you are done with a listener, you should un-register it with `unregisterContentUpdateListener()`.
 
 Here is a simple example demonstrating how to register to receive content change callbacks in an `Activity`
 
@@ -224,15 +224,15 @@ To override content click behavior in a `MrqContentListFragment`, you need to ov
 
 ```java
 public class DeepLinkingFragment extends MrqContentListFragment {
-
+    static final String LOG = "DeepLinkingFragment"
     //...
 
     @Override
     public void onContentClick(ListView l, MrqContentView v) {
-        Log.i("DeepLinkingFragment", "Overriding Click");
+        Log.i(LOG, "Overriding Click");
         String destination = v.getContent().getCreativeUrl();
         if (destination != null) {
-            Log.i("DeepLinkingFragment", "Redirecting to " + destination);
+            Log.i(LOG, "Redirecting to " + destination);
             //navigate to somewhere in your app!
         }
     }
@@ -265,10 +265,6 @@ Note: if you set the `onClickListener` instead of `onContentClickListener`, Mobi
 
 The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using `startMonitoringLocation()` and `stopMonitoringLocation()`. Start by adding permissions for location services to your manifest and `MrqLocationService` to application portion of the manifest. The `MrqLocationService` uses the Google Fused location provider.
 
-# Location Monitoring
-
-The MrqSdk provides two methods of tracking location. You can let the MrqSdk manage the location monitoring by using `startMonitoringLocation()` and `stopMonitoringLocation()`. Start by adding permissions for location services to your manifest and `MrqLocationService` to application portion of the manifest. The `MrqLocationService` uses the Google Fused location provider.
-
 ```xml
 <!-- Use ACCESS_FINE_LOCATION if GPS is necessary -->
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -290,7 +286,7 @@ mrqSdk.startMonitoringLocation();
 mrqSdk.stopMonitoringLocation();
 ```
 
-Alternatively, you can manually update the location using `updateLocation(Location location)`. Use this option if you’re already tracking location in the application.
+Alternatively, you can manually update the location using `updateLocation(Location location)`. Use this option if you’re already tracking location in your application.
 
 # More Questions?
 
