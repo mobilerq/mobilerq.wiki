@@ -1,4 +1,4 @@
-<img src="https://github.com/mobilerq/mobilerq/wiki/MobileRQ-logo.png" style="width:300px; margin-bottom: 20px;">
+[[MobileRQ-logo.png]]
 
 # Welcome to MobileRQ
 
