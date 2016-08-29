@@ -9,20 +9,29 @@ The MobileRQ Android SDK enables Android application developers to interact with
 
 We hope this document gets you up and running with the MobileRQ Android SDK quickly. If you have any questions, comments, or complaints, feel free to email support@mobilerq.com and we’ll help in any way we can.
 
-# Android Studio Project Setup
+# Adding the MobileRQ SDK to your App
 
-You need to add the MrqSdk to your project and configure link in a few libraries. After you download MrqSdk, do the following to set up your project:
+To add MrqSdk to your app, you need to add the following to your `build.gradle` file:
 
-1. Open Android Studio
-2. Go to File > New Module > Import from .JAR or .AAR Package
-3. Select mrq-sdk-android-x.x.x.aar you downloaded
-4. Add MrqSdk, Android Support v4 library (21 or newer), and Google Play Services (6.5 or newer) as dependencies to your build.gradle file and sync the project. Your dependencies should look something like this:
+First add the MobileRQ maven repository:
+
+```gradle
+repositories {
+    maven {
+        url "https://github.com/mobilerq/mobilerq/raw/master/dist/mrq-sdk-android/maven-repo/"
+    }
+    //...
+}
+```
+
+Then simply pull in the MrqSdk as a dependency:
 
 ```gradle
 dependencies {
-    compile project(':mrq-sdk-android-x.x.x')
-    compile 'com.android.support:support-v4:21.+'
-    compile 'com.google.android.gms:play-services:7.5.0'
+    compile ('com.mobilerq:mrq-sdk-android:1.1.3@aar') {
+        transitive = true
+    }
+    //...
 }
 ```
 
