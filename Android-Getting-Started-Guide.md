@@ -9,7 +9,7 @@ The MobileRQ Android SDK enables Android application developers to interact with
 
 We hope this document gets you up and running with the MobileRQ Android SDK quickly. If you have any questions, comments, or complaints, feel free to email support@mobilerq.com and we’ll help in any way we can.
 
-# Adding the MobileRQ SDK to your App
+# Adding the MobileRQ SDK to your Appplication
 
 To add MrqSdk to your app, you need to add the following to your `build.gradle` file:
 
