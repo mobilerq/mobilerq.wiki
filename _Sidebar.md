@@ -6,7 +6,7 @@
 
 ## Android
 * [Getting Started](Android Getting Started Guide)
-* [Push for Android](Push Messaging for Android)
+* [Push for Android](Push for Android)
 * [SDK Reference](https://mobilerq.github.io/mobilerq/android/javadoc/)
 
 ## Platform
