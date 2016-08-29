@@ -10,4 +10,93 @@ The first thing you need to do is make sure you have a Google project set up wit
 
 You must share your Google API key with MobileRQ before MobileRQ can send messages to your app. 
 
+---------------------
+TODO
+
 Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
+
+
+---------------------
+
+# Application Changes
+
+There are many ways to add Google Cloud Messaging support to your app. Check out [Set up a GCM Client App on Android](https://developers.google.com/cloud-messaging/android/client) for a basic example implementation.
+
+Your application must share it’s GCM registration ID with MobileRQ before MobileRQ can push messages. Here is an example of a method that you can add to an Activity which will register your app with GCM and send the registration ID to MobileRQ.
+
+```java
+private void registerInBackground() {
+    new AsyncTask<Void,Void,Boolean>() {
+        @Override
+        protected Boolean doInBackground(Void... params) {
+            try {
+                GoogleCloudMessaging gcm =
+                        GoogleCloudMessaging.getInstance(getApplicationContext());
+                // SENDER_ID is your Google Cloud Console Project Number
+                String regid = gcm.register(SENDER_ID);
+                mrqSdk.setGcmRegistrationId(regid);
+            } catch (IOException ex) {
+                Log.e(TAG, "Unable to register with GoogleCloudMessaging", ex);
+                return false;
+            }
+            return true;
+        }
+    }.execute(null, null, null);
+}
+```
+
+MobileRQ campaigns may send messages to your app based on geo-location entry and exit. The `MrqPushReceiver` listens for incoming messages and updates MobileRQ views. Add `MrqPushReceiver` to your `AndroidManifest.xml` to ensure the correct content is always displayed in your app.
+
+```xml
+<receiver android:name="com.mobilerq.android.sdk.MrqPushReceiver"
+          android:permission="com.google.android.c2dm.permission.SEND">
+    <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+        <category android:name="com.exmaple.yourapp"/>
+    </intent-filter>
+</receiver>
+```
+
+
+MobileRQ sends the campaign push messages as “message” in the Intent extras bundle. Here is a basic `GcmIntentService` that posts a notification from your app based on a MobileRQ message.
+
+```java
+public class GcmIntentService extends IntentService {
+    private static final String TAG = GcmIntentService.class.getSimpleName();
+    public static final String MESSAGE_KEY = "message";
+
+    public GcmIntentService() {
+        super("GcmIntentService");
+    }
+
+    @Override
+    protected void onHandleIntent(Intent intent) {
+        Bundle extras = intent.getExtras();
+        GoogleCloudMessaging gcm = GoogleCloudMessaging.getInstance(this);
+        String messageType = gcm.getMessageType(intent);
+        if (!extras.isEmpty() && GoogleCloudMessaging.MESSAGE_TYPE_MESSAGE.equals(messageType)) {
+            Log.i(TAG, "Received: " + extras.toString());
+            sendNotification(extras);
+        }
+        GcmBroadcastReceiver.completeWakefulIntent(intent);
+    }
+
+    // Put the MobileRQ message into a notification and post it.
+    private void sendNotification(Bundle extras) {
+        String msg = extras.getString(MESSAGE_KEY);
+        if(msg != null && !msg.isEmpty()) {
+            NotificationManager notificationManager = 
+                    (NotificationManager) this.getSystemService(Context.NOTIFICATION_SERVICE);
+            PendingIntent contentIntent = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), 0);
+            NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(this)
+               .setSmallIcon(R.drawable.ic_launcher)
+               .setContentTitle("Message")
+               .setStyle(new NotificationCompat.BigTextStyle()
+               .bigText(msg))
+               .setContentText(msg);
+            mBuilder.setContentIntent(contentIntent);
+            notificationManager.notify(1, mBuilder.build());
+        }
+    }
+}
+```
