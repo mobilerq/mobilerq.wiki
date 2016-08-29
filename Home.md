@@ -1,15 +1,10 @@
 [[MobileRQ-logo.png]]
 
-# Welcome to MobileRQ
-
-This wiki is the home for documentation related to working with MobileRQ.
-
-For MobileRQ SDK downloads, visit the main [repository](https://github.com/mobilerq/mobilerq).
-
-# Table of Contents
+Your app can be context aware, respond to customer behavior, be easy to change, leverage company data, and be personalized for each customer. Welcome MobileRQ. This is the home of MobileRQ technical documentation.
 
 * [iOS Getting Started Guide](iOS Getting Started Guide)
 * [Android Getting Started Guide](Android Getting Started Guide)
+* [Platform Documentation](https://app.mobilerq.com/admin/docs.html)
 
 # Contact
 
