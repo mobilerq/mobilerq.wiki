@@ -21,7 +21,7 @@ You need to add the MobileRQ iOS SDK to your Xcode project and link a few librar
 
 ## Add MobileRQ iOS SDK Library to Your Project
 
-Download the latest [MobileRQ iOS SDK](https://github.com/mobilerq/mobilerq/tree/master/dist/mrq-sdk-ios). Unpack the file contents to the location of your choice. Using Finder, drag and drop the contents of `MRQSDK-<version>.zip` into your Xcode project. Make sure “Copy items if needed", "create groups”, and your target are checked.
+Download the latest [MobileRQ iOS SDK](https://github.com/mobilerq/mobilerq/tree/master/ios). Unpack the file contents to the location of your choice. Using Finder, drag and drop the contents of the zip into your Xcode project. Make sure “Copy items if needed", "create groups”, and your target are checked.
 
 [[add-files-options.png]]
 
