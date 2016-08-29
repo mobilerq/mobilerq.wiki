@@ -1,4 +1,4 @@
-# [MobileRQ](http://www.mobilerq.com/)
+[<img src="https://mobilerq.github.io/mobilerq/MobileRQ-logo.png" alt="MobileRQ">](https://www.mobilerq.com)
 
 ## Android
 * [Getting Started](Android Getting Started Guide)
