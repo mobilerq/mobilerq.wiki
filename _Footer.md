@@ -1,1 +1,1 @@
-Copyright © 2016 [MobileRQ](http://www.mobilerq.com/)
+Copyright © 2012-2016 [MobileRQ](http://www.mobilerq.com/)

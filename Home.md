@@ -1,4 +1,4 @@
-[[MobileRQ-logo.png]]
+<img src="MobileRQ-logo.png" style="width:300px; margin-bottom: 20px;">
 
 # Welcome to MobileRQ
 
