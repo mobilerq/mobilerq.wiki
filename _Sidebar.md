@@ -2,7 +2,7 @@
 
 ## Android
 * [Getting Started](Android Getting Started Guide)
-* [SDK Reference](https://mobilerq.github.io/mobilerq/android/javadocs)
+* [SDK Reference](https://mobilerq.github.io/mobilerq/android/javadoc/)
 
 ## iOS
 * [Getting Started](iOS Getting Started Guide)
