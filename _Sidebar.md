@@ -2,6 +2,7 @@
 
 ## iOS
 * [Getting Started](iOS Getting Started Guide)
+* [Push for iOS](iOS-Push-Messaging)
 * [SDK Reference](https://mobilerq.github.io/mobilerq/ios/docs/html/)
 
 ## Android
