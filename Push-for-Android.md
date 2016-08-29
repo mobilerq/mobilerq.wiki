@@ -10,5 +10,5 @@ The first thing you need to do is make sure you have a Google project set up wit
 
 You must share your Google API key with MobileRQ before MobileRQ can send messages to your app. 
 
-Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
+Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ. [[new-project-options.png]]
 
