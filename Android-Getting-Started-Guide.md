@@ -1,6 +1,6 @@
 # Overview
 
-The MobileRQ Android SDK enables Android application developers to interact with MobileRQ. It performs the following services:
+The MobileRQ Android SDK (MrqSdk) enables Android application developers to interact with MobileRQ. It performs the following services:
 
 * Collect data about the user, their context and the device from the native app
 * Send data to MobileRQ offer server
@@ -9,7 +9,7 @@ The MobileRQ Android SDK enables Android application developers to interact with
 
 We hope this document gets you up and running with the MobileRQ Android SDK quickly. If you have any questions, comments, or complaints, feel free to email support@mobilerq.com and we’ll help in any way we can.
 
-# Adding the MobileRQ SDK to your Application
+# Adding MrqSdk to your Application
 
 To add MrqSdk to your app, you need to add the following to your `build.gradle` file:
 
