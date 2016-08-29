@@ -1,3 +1,9 @@
-* [MobileRQ corporate home](http://www.mobilerq.com/)
-* [MobileRQ repository](https://github.com/mobilerq/mobilerq)
-* [MobileRQ wiki](https://github.com/mobilerq/mobilerq/wiki)
+# [MobileRQ](http://www.mobilerq.com/)
+
+## Android
+* [Getting Started](Android Getting Started Guide)
+* [SDK Reference](https://mobilerq.github.io/mobilerq/android/javadocs)
+
+## iOS
+* [Getting Started](iOS Getting Started Guide)
+* [SDK Reference](https://mobilerq.github.io/mobilerq/ios/docs/html/)
