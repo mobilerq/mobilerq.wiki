@@ -4,4 +4,11 @@
 
 # Getting Started
 
-The first thing you need to do is make sure you have a Google project set up with a valid API key for GCM. If you do not have a project already set up, you can use Google's setup wizard provided [here](https://developers.google.com/mobile/add) to get set up. 
+The first thing you need to do is make sure you have a Google project set up with a valid API key for GCM. If you do not have a project already set up, you can use Google's setup wizard provided [here](https://developers.google.com/mobile/add).
+
+# MobileRQ Configuration
+
+You must share your Google API key with MobileRQ before MobileRQ can send messages to your app. 
+
+Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
+
