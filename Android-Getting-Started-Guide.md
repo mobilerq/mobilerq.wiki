@@ -28,12 +28,13 @@ Then simply pull in the MrqSdk as a dependency:
 
 ```gradle
 dependencies {
-    compile ('com.mobilerq:mrq-sdk-android:1.1.3@aar') {
+    compile ('com.mobilerq:mrq-sdk-android:<VERSION>@aar') {
         transitive = true
     }
     //...
 }
 ```
+`<VERSION>` should be replaced with the latest MrqSdk version.
 
 # Android Permissions
 
