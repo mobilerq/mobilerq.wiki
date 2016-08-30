@@ -78,7 +78,6 @@ The following is an example implementation of a `GcmListenerService` that extrac
 
 ```java
 public class MrqGcmListenerService extends GcmListenerService {
-
     private static final String TAG = MrqGcmListenerService.class.getSimpleName();
     public static final String PUSH_MESSAGE_KEY = "message"; //the "Push Message"
     public static final String PUSH_MESSAGE_LINK_KEY = "mrqUrl"; //the "Push Message Link"
