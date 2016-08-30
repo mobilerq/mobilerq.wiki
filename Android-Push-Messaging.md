@@ -8,16 +8,33 @@ The first thing you need to do is make sure you have a Google project set up wit
 
 # MobileRQ Configuration
 
-You must share your Google API key with MobileRQ before MobileRQ can send messages to your app. 
+You must share your Google API key with MobileRQ before MobileRQ can send messages to your app.
 
----------------------
-TODO
 
-Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
+1. Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
 
-[[activate-android-push.png]]
+  [[open-app.png]]
 
----------------------
+2. Change the push settings for your App.
+
+  [[edit-push.png]]
+
+3. Edit Google Cloud Messaging
+
+  [[android-push-settings.png]]
+
+4. Add Google Cloud Messaging API Key to MobileRQ
+
+  [[android-set-apikey.png]]
+
+5. Activate Google Cloud Messaging for your App
+
+  [[activate-android-push.png]]
+
+6. Verify that MobileRQ is connected to Google Cloud Messaging
+
+  [[android-push-done]]
+
 
 # Application Changes
 
@@ -86,7 +103,7 @@ public class GcmIntentService extends IntentService {
     private void sendNotification(Bundle extras) {
         String msg = extras.getString(MESSAGE_KEY);
         if(msg != null && !msg.isEmpty()) {
-            NotificationManager notificationManager = 
+            NotificationManager notificationManager =
                     (NotificationManager) this.getSystemService(Context.NOTIFICATION_SERVICE);
             PendingIntent contentIntent = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), 0);
             NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(this)
