@@ -15,6 +15,7 @@ TODO
 
 Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
 
+[[activate-android-push.png]]
 
 ---------------------
 
