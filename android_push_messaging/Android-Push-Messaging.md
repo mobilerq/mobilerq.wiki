@@ -33,7 +33,7 @@ You must share your Google API key with MobileRQ before MobileRQ can send messag
 
 6. Verify that MobileRQ is connected to Google Cloud Messaging
 
-  [[android-push-done]]
+  [[android-push-done.png]]
 
 
 # Application Changes
