@@ -63,58 +63,78 @@ private void registerInBackground() {
 }
 ```
 
-MobileRQ campaigns may send messages to your app based on geo-location entry and exit. The `MrqPushReceiver` listens for incoming messages and updates MobileRQ views. Add `MrqPushReceiver` to your `AndroidManifest.xml` to ensure the correct content is always displayed in your app.
+MobileRQ campaigns may send messages to your app based on geo-location entry and exit. To receive push messages in your application, you should provide an implementation of a [`GcmListenerService`](https://developers.google.com/android/reference/com/google/android/gms/gcm/GcmListenerService).
 
-```xml
-<receiver android:name="com.mobilerq.android.sdk.MrqPushReceiver"
-          android:permission="com.google.android.c2dm.permission.SEND">
-    <intent-filter>
-        <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
-        <category android:name="com.exmaple.yourapp"/>
-    </intent-filter>
-</receiver>
-```
+The data bundle in the [`onMessageReceived(String from, Bundle data)`](https://developers.google.com/android/reference/com/google/android/gms/gcm/GcmListenerService.html#onMessageReceived(java.lang.String, android.os.Bundle)) callback contains information about the push message. The following keys from that bundle correspond to the data set in the fields when [creating a push campaign](https://app.mobilerq.com/admin/campaign/new.html):
 
+| Bundle Key         | Campaign Form Field               |
+| ------------------ | --------------------------------- |
+| message          | Push Message                      |
+| mrqUrl           | Push Message Link                 |
 
-MobileRQ sends the campaign push messages as “message” in the Intent extras bundle. Here is a basic `GcmIntentService` that posts a notification from your app based on a MobileRQ message.
+In your implementation, you should call the `MrqSdk.onGcmMessageReceived(Context, Bundle)` static method with the same Bundle provided from [`onMessageReceived(String from, Bundle data)`](https://developers.google.com/android/reference/com/google/android/gms/gcm/GcmListenerService.html#onMessageReceived(java.lang.String, android.os.Bundle)). This method will update your views to display any new content from the push. You can save the data bundle and call `MrqSdk.onGcmMessageReceived(Context, Bundle)` at a later time, but until you do, the push content associated with that message will not be displayed in your app.
+
+The following is an example implementation of a `GcmListenerService` that extracts the "Push Message" and "Push Message Link" (if set on the Campaign edit page), calls `MrqSdk.onGcmMessageReceived`, and creates a notification.
 
 ```java
-public class GcmIntentService extends IntentService {
-    private static final String TAG = GcmIntentService.class.getSimpleName();
-    public static final String MESSAGE_KEY = "message";
+public class MrqGcmListenerService extends GcmListenerService {
 
-    public GcmIntentService() {
-        super("GcmIntentService");
-    }
+    private static final String TAG = MrqGcmListenerService.class.getSimpleName();
+    public static final String PUSH_MESSAGE_KEY = "message"; //the "Push Message"
+    public static final String PUSH_MESSAGE_LINK_KEY = "mrqUrl"; //the "Push Message Link"
 
     @Override
-    protected void onHandleIntent(Intent intent) {
-        Bundle extras = intent.getExtras();
-        GoogleCloudMessaging gcm = GoogleCloudMessaging.getInstance(this);
-        String messageType = gcm.getMessageType(intent);
-        if (!extras.isEmpty() && GoogleCloudMessaging.MESSAGE_TYPE_MESSAGE.equals(messageType)) {
-            Log.i(TAG, "Received: " + extras.toString());
-            sendNotification(extras);
-        }
-        GcmBroadcastReceiver.completeWakefulIntent(intent);
+    public void onMessageReceived(String from, Bundle data) {
+        Log.i(TAG, "Received message in MyGcmListenerService: " + data.toString());
+        MrqSdk.onGcmMessageReceived(this, data);
+        sendNotification(data);
     }
 
-    // Put the MobileRQ message into a notification and post it.
     private void sendNotification(Bundle extras) {
-        String msg = extras.getString(MESSAGE_KEY);
+        String msg = extras.getString(PUSH_MESSAGE_KEY);
+        String mrqLink = extras.getString(PUSH_MESSAGE_LINK_KEY);
+        Log.i(TAG, "Push Message: " + msg);
+        Log.i(TAG, "Push Message Link: " + mrqLink);
+
         if(msg != null && !msg.isEmpty()) {
             NotificationManager notificationManager =
                     (NotificationManager) this.getSystemService(Context.NOTIFICATION_SERVICE);
-            PendingIntent contentIntent = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), 0);
+
+            if (mrqLink != null && !mrqLink.isEmpty()) {
+                //you could implement deep linking functionality here
+            }
+            PendingIntent contentIntent = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP), 0);
+
             NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(this)
-               .setSmallIcon(R.drawable.ic_launcher)
-               .setContentTitle("Message")
-               .setStyle(new NotificationCompat.BigTextStyle()
-               .bigText(msg))
-               .setContentText(msg);
+                    .setSmallIcon(R.drawable.ic_launcher)
+                    .setContentTitle("Message")
+                    .setStyle(new NotificationCompat.BigTextStyle()
+                            .bigText(msg))
+                    .setContentText(msg);
             mBuilder.setContentIntent(contentIntent);
             notificationManager.notify(1, mBuilder.build());
         }
     }
 }
+```
+
+Finally, you need to add your `GcmListenerService` implementation to the `AndroidManifest.xml` file:
+
+```xml
+<receiver
+    android:name="com.google.android.gms.gcm.GcmReceiver"
+    android:exported="true"
+    android:permission="com.google.android.c2dm.permission.SEND" >
+    <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+        <category android:name="YOUR_PACKAGE_NAME" />
+    </intent-filter>
+</receiver>
+<service
+    android:name="com.mobilerq.example.MrqGcmListenerService"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+    </intent-filter>
+</service>
 ```
