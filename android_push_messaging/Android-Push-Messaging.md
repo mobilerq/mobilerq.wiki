@@ -11,27 +11,27 @@ The first thing you need to do is make sure you have a Google project set up wit
 You must share your Google API key with MobileRQ before MobileRQ can send messages to your app.
 
 
-1. Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.
+1. **Select your app from the [apps list](https://app.mobilerq.com/admin/settings/apps.html) on MobileRQ.**
 
   [[open-app.png]]
 
-2. Change the push settings for your App.
+2. **Change the push settings for your App.**
 
   [[edit-push.png]]
 
-3. Edit Google Cloud Messaging
+3. **Edit Google Cloud Messaging**
 
   [[android-push-settings.png]]
 
-4. Add Google Cloud Messaging API Key to MobileRQ
+4. **Add Google Cloud Messaging API Key to MobileRQ**
 
   [[android-set-apikey.png]]
 
-5. Activate Google Cloud Messaging for your App
+5. **Activate Google Cloud Messaging for your App**
 
   [[activate-android-push.png]]
 
-6. Verify that MobileRQ is connected to Google Cloud Messaging
+6. **Verify that MobileRQ is connected to Google Cloud Messaging**
 
   [[android-push-done.png]]
 
