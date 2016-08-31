@@ -36,15 +36,6 @@ dependencies {
 ```
 `<VERSION>` should be replaced with the latest MrqSdk version.
 
-# Android Permissions
-
-The MrqSdk requires the following permissions:
-
-```xml
-<uses-permission android:name="android.permission.INTERNET"/>
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-```
-
 # Configure MrqSdk
 
 Typically one instance of MrqSdk would be instantiated in an Android application’s `Application` class. In addition to being instantiated, MrqSdk must be initialized. The `init()` method accepts two parameters:
