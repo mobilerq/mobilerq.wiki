@@ -18,7 +18,7 @@ First add the MobileRQ maven repository:
 ```gradle
 repositories {
     maven {
-        url "https://github.com/mobilerq/mobilerq/raw/master/dist/mrq-sdk-android/maven-repo/"
+        url "https://github.com/mobilerq/mobilerq/raw/master/android/maven-repo/"
     }
     //...
 }
@@ -34,7 +34,7 @@ dependencies {
     //...
 }
 ```
-`<VERSION>` should be replaced with the latest MrqSdk version.
+`<VERSION>` should be replaced with the latest MrqSdk version. The current latest version is 1.2.0.
 
 # Configure MrqSdk
 
