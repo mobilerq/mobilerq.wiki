@@ -4,7 +4,7 @@
 * [Getting Started](iOS Getting Started Guide)
 * [Push for iOS](iOS-Push-Messaging)
 * [SDK Reference](https://mobilerq.github.io/mobilerq/ios/docs/html/)
-* [Download](https://mobilerq.github.io/mobilerq/ios/)
+* [Download](https://github.com/mobilerq/mobilerq/tree/master/ios)
 
 ## Android
 * [Getting Started](Android Getting Started Guide)
